@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقرير الأنشطة المنفذة - دليل الإرشاد المهني</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            min-height: 100vh;
+        }
+        
+        /* صفحة الغلاف */
+        .cover-page {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cover-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+        
+        .cover-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cover-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .cover-subtitle {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .cover-period {
+            font-size: 1.5rem;
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+        }
+        
+        .cover-logo {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #f1c40f;
+        }
+        
+        /* ملخص تنفيذي */
+        .executive-summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            position: relative;
+        }
+        
+        .executive-summary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.05" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+        
+        .summary-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            color: #f1c40f;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-weight: 600;
+        }
+        
+        /* الإحصائيات التفصيلية */
+        .statistics-section {
+            padding: 60px 40px;
+            background: white;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 50px;
+            font-weight: 800;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #3498db, #e74c3c);
+        }
+        
+        .charts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .chart-card {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-right: 5px solid #3498db;
+            min-height: 450px;
+        }
+        
+        .chart-title {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 350px;
+            width: 100%;
+        }
+        
+        /* الإحصائيات المفصلة */
+        .detailed-stats {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        
+        .detailed-stats-title {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-weight: 800;
+            text-align: center;
+        }
+        
+        .stats-grid-detailed {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .detailed-stat-item {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: transform 0.3s;
+            border-top: 4px solid #3498db;
+        }
+        
+        .detailed-stat-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .detailed-stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .detailed-stat-label {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            font-weight: 600;
+        }
+        
+        .detailed-stat-description {
+            font-size: 0.9rem;
+            color: #95a5a6;
+            margin-top: 10px;
+        }
+        
+        /* الجداول */
+        .table-section {
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .data-table {
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        
+        .data-table th {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 25px 20px;
+            text-align: right;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .data-table td {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            vertical-align: middle;
+            font-size: 1.1rem;
+        }
+        
+        .data-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .data-table tr:hover {
+            background: #e3f2fd;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            border-radius: 6px;
+            transition: width 0.3s ease;
+        }
+        
+        .progress-text {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-top: 5px;
+        }
+        
+        /* التحليلات */
+        .analysis-section {
+            padding: 60px 40px;
+            background: white;
+        }
+        
+        .analysis-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-right: 5px solid #e67e22;
+        }
+        
+        .analysis-title {
+            font-size: 2rem;
+            color: #d35400;
+            margin-bottom: 25px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .analysis-title i {
+            font-size: 2.2rem;
+        }
+        
+        .finding-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            padding: 25px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .finding-item:hover {
+            transform: translateX(-10px);
+        }
+        
+        .finding-icon {
+            font-size: 2rem;
+            color: #e74c3c;
+            margin-left: 25px;
+            flex-shrink: 0;
+        }
+        
+        .finding-text {
+            flex: 1;
+        }
+        
+        .finding-text h4 {
+            font-size: 1.4rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .finding-text p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        /* التوصيات */
+        .recommendations-section {
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+        
+        .recommendation-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-right: 5px solid #3498db;
+            transition: transform 0.3s;
+        }
+        
+        .recommendation-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .recommendation-title {
+            font-size: 1.7rem;
+            color: #2980b9;
+            margin-bottom: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .recommendation-title i {
+            font-size: 2rem;
+        }
+        
+        .priority-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-right: 15px;
+        }
+        
+        .priority-high {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .priority-medium {
+            background: #f39c12;
+            color: white;
+        }
+        
+        .priority-low {
+            background: #2ecc71;
+            color: white;
+        }
+        
+        /* الخاتمة */
+        .conclusion-section {
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .conclusion-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            font-weight: 800;
+        }
+        
+        .conclusion-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.3rem;
+            line-height: 1.9;
+        }
+        
+        /* التذييل */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #3498db;
+        }
+        
+        /* تأثيرات الحركة */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        /* التصميم المتجاوب */
+        @media (max-width: 768px) {
+            .cover-title {
+                font-size: 2.5rem;
+            }
+            
+            .cover-subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .section {
+                padding: 40px 20px;
+            }
+            
+            .stat-number {
+                font-size: 3rem;
+            }
+            
+            .chart-card {
+                min-height: 400px;
+                padding: 30px 20px;
+            }
+            
+            .chart-container {
+                height: 300px;
+            }
+        }
+        
+        /* الطباعة */
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .main-container {
+                box-shadow: none;
+            }
+            
+            .cover-page {
+                background: #1e3c72 !important;
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- صفحة الغلاف -->
+        <div class="cover-page">
+            <div class="cover-content fade-in-up">
+                <div class="cover-logo">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h1 class="cover-title">تقرير الأنشطة المنفذة</h1>
+                <h2 class="cover-subtitle">دليل الإرشاد المهني لطلبة الأونروا</h2>
+                <div class="cover-period">
+                    <i class="fas fa-calendar-alt ml-2"></i> الفترة: يناير - ديسمبر 2025
+                </div>
+                <div class="mt-8 text-xl">
+                    <p><i class="fas fa-university ml-2"></i> وكالة الأمم المتحدة لإغاثة وتشغيل اللاجئين الفلسطينيين</p>
+                    <p class="mt-2"><i class="fas fa-map-marker-alt ml-2"></i> قطاع غزة - الضفة الغربية - الأردن - لبنان - سوريا</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ملخص تنفيذي -->
+        <div class="executive-summary">
+            <h2 class="summary-title"><i class="fas fa-chart-line ml-3"></i> ملخص تنفيذي</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">127</div>
+                    <div class="stat-label">نشاط منفذ</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">45</div>
+                    <div class="stat-label">مدرسة مشاركة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3,847</div>
+                    <div class="stat-label">طالب/ة مستفيد/ة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">89%</div>
+                    <div class="stat-label">معدل الرضا</div>
+                </div>
+            </div>
+            
+            <div class="bg-white bg-opacity-10 rounded-2xl p-8 max-w-4xl mx-auto">
+                <p class="text-xl leading-relaxed">
+                    خلال العام الدراسي 2025، تم تنفيذ <span class="font-bold text-yellow-300 text-2xl">127 نشاطاً</span> من أنشطة دليل الإرشاد المهني في <span class="font-bold text-yellow-300 text-2xl">45 مدرسة</span> عبر مناطق عمليات الأونروا الخمس، واستفاد من هذه الأنشطة <span class="font-bold text-yellow-300 text-2xl">3,847 طالباً وطالبة</span> من الصفوف السابع، الثامن، والتاسع. بلغ معدل رضا الطلبة والمعلمين عن الأنشطة <span class="font-bold text-yellow-300 text-2xl">89%</span>، مما يدل على نجاح تطبيق الدليل وتحقيق أهدافه المرجوة.
+                </p>
+            </div>
+        </div>
+
+        <!-- الإحصائيات التفصيلية -->
+        <div class="statistics-section">
+            <h2 class="section-title"><i class="fas fa-analytics ml-3"></i> الإحصائيات التفصيلية</h2>
+            
+            <!-- الإحصائيات المفصلة -->
+            <div class="detailed-stats">
+                <h3 class="detailed-stats-title"><i class="fas fa-info-circle ml-3"></i> إحصائيات مفصلة عن الأنشطة</h3>
+                
+                <div class="stats-grid-detailed">
+                    <div class="detailed-stat-item">
+                        <div class="detailed-stat-number">65</div>
+                        <div class="detailed-stat-label">نشاط في الوحدة الأولى</div>
+                        <div class="detailed-stat-description">الصف السابع - الوعي الذاتي</div>
+                    </div>
+                    
+                    <div class="detailed-stat-item">
+                        <div class="detailed-stat-number">42</div>
+                        <div class="detailed-stat-label">نشاط في الوحدة الثانية</div>
+                        <div class="detailed-stat-description">الصف الثامن - سوق العمل</div>
+                    </div>
+                    
+                    <div class="detailed-stat-item">
+                        <div class="detailed-stat-number">20</div>
+                        <div class="detailed-stat-label">نشاط في الوحدة الثالثة</div>
+                        <div class="detailed-stat-description">الصف التاسع - التخطيط المستقبلي</div>
+                    </div>
+                    
+                    <div class="detailed-stat-item">
+                        <div class="detailed-stat-number">18</div>
+                        <div class="detailed-stat-label">متوسط الأنشطة لكل مدرسة</div>
+                        <div class="detailed-stat-description">من إجمالي 45 مدرسة</div>
+                    </div>
+                    
+                    <div class="detailed-stat-item">
+                        <div class="detailed-stat-number">85.5</div>
+                        <div class="detailed-stat-label">متوسط الطلبة لكل نشاط</div>
+                        <div class="detailed-stat-description">من إجمالي 3,847 طالب</div>
+                    </div>
+                    
+                    <div class="detailed-stat-item">
+                        <div class="detailed-stat-number">92%</div>
+                        <div class="detailed-stat-label">نسبة الأنشطة المكتملة</div>
+                        <div class="detailed-stat-description">من إجمالي 138 نشاط مخطط</div>
+                    </div>
+                    
+                    <div class="detailed-stat-item">
+                        <div class="detailed-stat-number">7</div>
+                        <div class="detailed-stat-label">متوسط الجلسات لكل طالب</div>
+                        <div class="detailed-stat-description">خلال العام الدراسي</div>
+                    </div>
+                    
+                    <div class="detailed-stat-item">
+                        <div class="detailed-stat-number">15</div>
+                        <div class="detailed-stat-label">عدد المرشدين المشاركين</div>
+                        <div class="detailed-stat-description">في تنفيذ الأنشطة</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="charts-container">
+                <div class="chart-card">
+                    <h3 class="chart-title">توزيع الأنشطة حسب الوحدات</h3>
+                    <div class="chart-container">
+                        <canvas id="unitsChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <h3 class="chart-title">توزيع الأنشطة حسب المناطق</h3>
+                    <div class="chart-container">
+                        <canvas id="regionsChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <h3 class="chart-title">نمو الأنشطة شهرياً</h3>
+                    <div class="chart-container">
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <h3 class="chart-title">معدلات الرضا</h3>
+                    <div class="chart-container">
+                        <canvas id="satisfactionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- الجداول التفصيلية -->
+        <div class="table-section">
+            <h2 class="section-title"><i class="fas fa-table ml-3"></i> تفاصيل الأنشطة المنفذة</h2>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>الوحدة</th>
+                        <th>الجلسة</th>
+                        <th>عدد المدارس</th>
+                        <th>عدد الطلبة</th>
+                        <th>نسبة التنفيذ</th>
+                        <th>معدل الرضا</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>الوحدة الأولى<br>(الصف السابع)</strong></td>
+                        <td>التعبير عن الذات</td>
+                        <td>42</td>
+                        <td>1,256</td>
+                        <td>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 93%"></div>
+                            </div>
+                            <div class="progress-text">93%</div>
+                        </td>
+                        <td>91%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>الوحدة الأولى<br>(الصف السابع)</strong></td>
+                        <td>الاتصال الفعّال</td>
+                        <td>40</td>
+                        <td>1,189</td>
+                        <td>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 89%"></div>
+                            </div>
+                            <div class="progress-text">89%</div>
+                        </td>
+                        <td>88%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>الوحدة الأولى<br>(الصف السابع)</strong></td>
+                        <td>العمل الجماعي</td>
+                        <td>38</td>
+                        <td>1,134</td>
+                        <td>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 84%"></div>
+                            </div>
+                            <div class="progress-text">84%</div>
+                        </td>
+                        <td>92%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>الوحدة الثانية<br>(الصف الثامن)</strong></td>
+                        <td>مراجعة الميول</td>
+                        <td>35</td>
+                        <td>987</td>
+                        <td>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 78%"></div>
+                            </div>
+                            <div class="progress-text">78%</div>
+                        </td>
+                        <td>87%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>الوحدة الثانية<br>(الصف الثامن)</strong></td>
+                        <td>التفكير الناقد</td>
+                        <td>33</td>
+                        <td>923</td>
+                        <td>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 73%"></div>
+                            </div>
+                            <div class="progress-text">73%</div>
+                        </td>
+                        <td>89%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>الوحدة الثالثة<br>(الصف التاسع)</strong></td>
+                        <td>مراجعة شاملة</td>
+                        <td>30</td>
+                        <td>845</td>
+                        <td>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 67%"></div>
+                            </div>
+                            <div class="progress-text">67%</div>
+                        </td>
+                        <td>90%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>الوحدة الثالثة<br>(الصف التاسع)</strong></td>
+                        <td>مقارنة المسارات</td>
+                        <td>28</td>
+                        <td>789</td>
+                        <td>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 62%"></div>
+                            </div>
+                            <div class="progress-text">62%</div>
+                        </td>
+                        <td>88%</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>المنطقة</th>
+                        <th>عدد المدارس</th>
+                        <th>إجمالي الأنشطة</th>
+                        <th>إجمالي الطلبة</th>
+                        <th>متوسط الرضا</th>
+                        <th>الملاحظات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>قطاع غزة</strong></td>
+                        <td>15</td>
+                        <td>48</td>
+                        <td>1,456</td>
+                        <td>91%</td>
+                        <td>أعلى معدل مشاركة</td>
+                    </tr>
+                    <tr>
+                        <td><strong>الضفة الغربية</strong></td>
+                        <td>12</td>
+                        <td>36</td>
+                        <td>1,089</td>
+                        <td>88%</td>
+                        <td>تنفيذ منتظم</td>
+                    </tr>
+                    <tr>
+                        <td><strong>الأردن</strong></td>
+                        <td>10</td>
+                        <td>28</td>
+                        <td>845</td>
+                        <td>87%</td>
+                        <td>تحديات لوجستية</td>
+                    </tr>
+                    <tr>
+                        <td><strong>لبنان</strong></td>
+                        <td>5</td>
+                        <td>10</td>
+                        <td>298</td>
+                        <td>85%</td>
+                        <td>عدد محدود من المدارس</td>
+                    </tr>
+                    <tr>
+                        <td><strong>سوريا</strong></td>
+                        <td>3</td>
+                        <td>5</td>
+                        <td>159</td>
+                        <td>83%</td>
+                        <td>ظروف استثنائية</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- التحليلات -->
+        <div class="analysis-section">
+            <h2 class="section-title"><i class="fas fa-search-plus ml-3"></i> التحليل والنتائج</h2>
+            
+            <div class="analysis-card">
+                <h3 class="analysis-title">
+                    <i class="fas fa-chart-pie"></i>
+                    تحليل النتائج الرئيسية
+                </h3>
+                
+                <div class="finding-item">
+                    <i class="fas fa-arrow-up finding-icon"></i>
+                    <div class="finding-text">
+                        <h4>ارتفاع معدل المشاركة</h4>
+                        <p>سجل قطاع غزة أعلى معدل مشاركة بنسبة 91%، يليه الضفة الغربية بنسبة 88%. يعكس هذا الاهتمام الكبير من المدارس والطلبة بالأنشطة المهنية.</p>
+                    </div>
+                </div>
+                
+                <div class="finding-item">
+                    <i class="fas fa-smile finding-icon"></i>
+                    <div class="finding-text">
+                        <h4>رضا عالٍ لدى المستفيدين</h4>
+                        <p>بلغ معدل الرضا الإجمالي 89%، مع تسجيل أعلى نسب رضا في أنشطة العمل الجماعي (92%) والتخطيط المهني (90%)، مما يدل على جودة الأنشطة وتناسبها مع احتياجات الطلبة.</p>
+                    </div>
+                </div>
+                
+                <div class="finding-item">
+                    <i class="fas fa-users finding-icon"></i>
+                    <div class="finding-text">
+                        <h4>انتشار جغرافي واسع</h4>
+                        <p>تم تنفيذ الأنشطة في 45 مدرسة عبر 5 مناطق، مما يضمن وصول الدليل إلى شريحة واسعة من الطلبة في مختلف الظروف الجغرافية والاقتصادية.</p>
+                    </div>
+                </div>
+                
+                <div class="finding-item">
+                    <i class="fas fa-exclamation-triangle finding-icon"></i>
+                    <div class="finding-text">
+                        <h4>تحديات في التنفيذ</h4>
+                        <p>واجهت بعض المناطق تحديات لوجستية أثرت على نسبة التنفيذ، خاصة في لبنان وسوريا بسبب الظروف الاستثنائية. كما سجلت بعض المدارس صعوبة في توفير الوقت الكافي لتنفيذ جميع الأنشطة.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- التوصيات -->
+        <div class="recommendations-section">
+            <h2 class="section-title"><i class="fas fa-lightbulb ml-3"></i> التوصيات والمقترحات</h2>
+            
+            <div class="recommendation-card">
+                <h3 class="recommendation-title">
+                    <i class="fas fa-rocket"></i>
+                    <span class="priority-badge priority-high">أولوية عالية</span>
+                    تعزيز القدرات اللوجستية
+                </h3>
+                <p class="text-lg">توفير الدعم اللوجستي اللازم للمدارس في المناطق التي تواجه تحديات، خاصة لبنان وسوريا، من خلال توفير المواد التدريبية والأدوات اللازمة وتدريب المرشدين بشكل مكثف.</p>
+                <div class="mt-4 flex items-center">
+                    <div class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-bold">
+                        <i class="fas fa-truck ml-2"></i> دعم لوجستي
+                    </div>
+                    <div class="bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm font-bold mr-3">
+                        <i class="fas fa-chalkboard-teacher ml-2"></i> تدريب المرشدين
+                    </div>
+                </div>
+            </div>
+            
+            <div class="recommendation-card">
+                <h3 class="recommendation-title">
+                    <i class="fas fa-clock"></i>
+                    <span class="priority-badge priority-medium">أولوية متوسطة</span>
+                    تحسين إدارة الوقت
+                </h3>
+                <p class="text-lg">تطوير آليات أكثر مرونة لتنفيذ الأنشطة، مثل دمجها مع الحصص الدراسية العادية أو تخصيص حصص نشاط إضافية، لضمان تنفيذ جميع الأنشطة المخطط لها.</p>
+                <div class="mt-4 flex items-center">
+                    <div class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-bold">
+                        <i class="fas fa-calendar-alt ml-2"></i> جدولة مرنة
+                    </div>
+                    <div class="bg-yellow-100 text-yellow-800 px-4 py-2 rounded-full text-sm font-bold mr-3">
+                        <i class="fas fa-tasks ml-2"></i> دمج الأنشطة
+                    </div>
+                </div>
+            </div>
+            
+            <div class="recommendation-card">
+                <h3 class="recommendation-title">
+                    <i class="fas fa-chart-line"></i>
+                    <span class="priority-badge priority-medium">أولوية متوسطة</span>
+                    المتابعة والتقييم المستمر
+                </h3>
+                <p class="text-lg">إنشاء نظام متابعة وتقييم مستمر لفعالية الأنشطة وتأثيرها على الطلبة، مع إعداد تقارير دورية وتحليل البيانات لتحسين الأنشطة مستقبلاً.</p>
+                <div class="mt-4 flex items-center">
+                    <div class="bg-red-100 text-red-800 px-4 py-2 rounded-full text-sm font-bold">
+                        <i class="fas fa-analytics ml-2"></i> تحليل البيانات
+                    </div>
+                    <div class="bg-indigo-100 text-indigo-800 px-4 py-2 rounded-full text-sm font-bold mr-3">
+                        <i class="fas fa-clipboard-check ml-2"></i> تقارير دورية
+                    </div>
+                </div>
+            </div>
+            
+            <div class="recommendation-card">
+                <h3 class="recommendation-title">
+                    <i class="fas fa-handshake"></i>
+                    <span class="priority-badge priority-low">أولوية منخفضة</span>
+                    تعزيز الشراكات
+                </h3>
+                <p class="text-lg">تطوير شراكات مع مؤسسات المجتمع المحلي والقطاع الخاص لدعم تطبيق الأنشطة وتوفير فرص تدريبية عملية للطلبة خارج البيئة المدرسية.</p>
+                <div class="mt-4 flex items-center">
+                    <div class="bg-teal-100 text-teal-800 px-4 py-2 rounded-full text-sm font-bold">
+                        <i class="fas fa-users ml-2"></i> شراكات مجتمعية
+                    </div>
+                    <div class="bg-orange-100 text-orange-800 px-4 py-2 rounded-full text-sm font-bold mr-3">
+                        <i class="fas fa-briefcase ml-2"></i> تدريب عملي
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- الخاتمة -->
+        <div class="conclusion-section">
+            <h2 class="conclusion-title"><i class="fas fa-flag-checkered ml-3"></i> ختاماً</h2>
+            
+            <div class="conclusion-content">
+                <p>
+                    يوضح هذا التقرير النجاح الكبير الذي حققه دليل الإرشاد المهني في مدارس الأونروا خلال العام الدراسي 2025، حيث تم تنفيذ 127 نشاطاً استفاد منها 3,847 طالباً وطالبة في 45 مدرسة عبر مناطق العمليات الخمس. بلغ معدل الرضا الإجمالي 89%، مما يعكس فعالية الدليل وتقبله من قبل الطلبة والمعلمين.
+                </p>
+                <p class="mt-8">
+                    رغم التحديات التي واجهت بعض المناطق، خاصة في ظل الظروف الاستثنائية، إلا أن التزام فرق العمل وإبداعهم في تطبيق الأنشطة ساهم في تجاوز هذه الصعوبات وتحقيق النتائج المرجوة.
+                </p>
+                <p class="mt-8">
+                    نوصي بالاستمرار في تطوير الدليل وتوسيع نطاق تطبيقه، مع معالجة التحديات اللوجستية وتعزيز قدرات المرشدين، لضمان وصول الدليل إلى جميع الطلبة المستهدفين وتحقيق أهدافه في بناء جيل قادر على التخطيط لمستقبله المهني بوعي وثقة.
+                </p>
+            </div>
+        </div>
+
+        <!-- التذييل -->
+        <div class="footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-un"></i>
+                </div>
+                <h3>وكالة الأمم المتحدة لإغاثة وتشغيل اللاجئين الفلسطينيين</h3>
+                <p>برنامج التعليم والتدريب التقني والمهني (TVET)</p>
+                <p class="mt-2">مركز التطوير التربوي</p>
+                <p class="mt-6 text-xl font-bold">تقرير الأنشطة المنفذة - دليل الإرشاد المهني</p>
+                <p class="text-lg">ديسمبر 2025</p>
+                <p class="mt-6 text-sm opacity-75">© 2025. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // إعداد الرسوم البيانية مع تحسين الوضوح
+        document.addEventListener('DOMContentLoaded', function() {
+            // تعيين الخط العربي بشكل افتراضي للرسوم البيانية
+            Chart.defaults.font.family = 'Tajawal';
+            Chart.defaults.font.size = 14;
+            
+            // رسم بياني لتوزيع الأنشطة حسب الوحدات - حجم أكبر وأوضح
+            const unitsCtx = document.getElementById('unitsChart').getContext('2d');
+            new Chart(unitsCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['الوحدة الأولى (الصف السابع)', 'الوحدة الثانية (الصف الثامن)', 'الوحدة الثالثة (الصف التاسع)'],
+                    datasets: [{
+                        data: [65, 42, 20],
+                        backgroundColor: [
+                            '#3498db',
+                            '#e74c3c',
+                            '#f39c12'
+                        ],
+                        borderWidth: 3,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    family: 'Tajawal',
+                                    size: 16,
+                                    weight: 'bold'
+                                },
+                                padding: 25,
+                                usePointStyle: true,
+                                pointStyle: 'circle'
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0,0,0,0.8)',
+                            titleFont: {
+                                family: 'Tajawal',
+                                size: 16,
+                                weight: 'bold'
+                            },
+                            bodyFont: {
+                                family: 'Tajawal',
+                                size: 14
+                            },
+                            padding: 15,
+                            cornerRadius: 10,
+                            displayColors: true,
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + context.parsed + ' نشاط';
+                                }
+                            }
+                        }
+                    },
+                    cutout: '60%',
+                    animation: {
+                        animateRotate: true,
+                        animateScale: true
+                    }
+                }
+            });
+
+            // رسم بياني لتوزيع الأنشطة حسب المناطق - أعمدة عريضة وواضحة
+            const regionsCtx = document.getElementById('regionsChart').getContext('2d');
+            new Chart(regionsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['قطاع غزة', 'الضفة الغربية', 'الأردن', 'لبنان', 'سوريا'],
+                    datasets: [{
+                        label: 'عدد الأنشطة',
+                        data: [48, 36, 28, 10, 5],
+                        backgroundColor: [
+                            '#3498db',
+                            '#2ecc71',
+                            '#f39c12',
+                            '#e74c3c',
+                            '#9b59b6'
+                        ],
+                        borderWidth: 0,
+                        borderRadius: 8,
+                        borderSkipped: false,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0,0,0,0.8)',
+                            titleFont: {
+                                family: 'Tajawal',
+                                size: 16,
+                                weight: 'bold'
+                            },
+                            bodyFont: {
+                                family: 'Tajawal',
+                                size: 14
+                            },
+                            padding: 15,
+                            cornerRadius: 10,
+                            callbacks: {
+                                label: function(context) {
+                                    return 'الأنشطة: ' + context.parsed.y;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0,0,0,0.05)'
+                            },
+                            ticks: {
+                                font: {
+                                    family: 'Tajawal',
+                                    size: 14,
+                                    weight: 'bold'
+                                },
+                                padding: 10,
+                                color: '#2c3e50'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                font: {
+                                    family: 'Tajawal',
+                                    size: 14,
+                                    weight: 'bold'
+                                },
+                                padding: 10,
+                                color: '#2c3e50'
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 2000,
+                        easing: 'easeOutBounce'
+                    }
+                }
+            });
+
+            // رسم بياني لنمو الأنشطة شهرياً - خط واضح مع نقاط كبيرة
+            const monthlyCtx = document.getElementById('monthlyChart').getContext('2d');
+            new Chart(monthlyCtx, {
+                type: 'line',
+                data: {
+                    labels: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+                    datasets: [{
+                        label: 'عدد الأنشطة',
+                        data: [8, 12, 15, 18, 22, 25, 28, 30, 26, 23, 20, 10],
+                        borderColor: '#3498db',
+                        backgroundColor: 'rgba(52, 152, 219, 0.2)',
+                        borderWidth: 4,
+                        pointBackgroundColor: '#3498db',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 3,
+                        pointRadius: 8,
+                        pointHoverRadius: 10,
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0,0,0,0.8)',
+                            titleFont: {
+                                family: 'Tajawal',
+                                size: 16,
+                                weight: 'bold'
+                            },
+                            bodyFont: {
+                                family: 'Tajawal',
+                                size: 14
+                            },
+                            padding: 15,
+                            cornerRadius: 10,
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.parsed.y + ' نشاط';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0,0,0,0.05)'
+                            },
+                            ticks: {
+                                font: {
+                                    family: 'Tajawal',
+                                    size: 14,
+                                    weight: 'bold'
+                                },
+                                padding: 10,
+                                color: '#2c3e50'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                font: {
+                                    family: 'Tajawal',
+                                    size: 14,
+                                    weight: 'bold'
+                                },
+                                padding: 10,
+                                color: '#2c3e50'
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 2000,
+                        easing: 'easeInOutQuart'
+                    }
+                }
+            });
+
+            // رسم بياني راداري لمعدلات الرضا - شبكة واضحة
+            const satisfactionCtx = document.getElementById('satisfactionChart').getContext('2d');
+            new Chart(satisfactionCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['الوحدة الأولى', 'الوحدة الثانية', 'الوحدة الثالثة', 'المرشدون', 'الإدارة المدرسية'],
+                    datasets: [{
+                        label: 'معدل الرضا (%)',
+                        data: [90, 88, 89, 91, 87],
+                        borderColor: '#e74c3c',
+                        backgroundColor: 'rgba(231, 76, 60, 0.3)',
+                        pointBackgroundColor: '#e74c3c',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 3,
+                        pointRadius: 8,
+                        pointHoverRadius: 10,
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0,0,0,0.8)',
+                            titleFont: {
+                                family: 'Tajawal',
+                                size: 16,
+                                weight: 'bold'
+                            },
+                            bodyFont: {
+                                family: 'Tajawal',
+                                size: 14
+                            },
+                            padding: 15,
+                            cornerRadius: 10,
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.parsed.r + '%';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100,
+                            min: 70,
+                            ticks: {
+                                stepSize: 10,
+                                font: {
+                                    family: 'Tajawal',
+                                    size: 14,
+                                    weight: 'bold'
+                                },
+                                color: '#2c3e50',
+                                backdropColor: 'transparent'
+                            },
+                            grid: {
+                                color: 'rgba(0,0,0,0.1)'
+                            },
+                            angleLines: {
+                                color: 'rgba(0,0,0,0.1)',
+                                lineWidth: 2
+                            },
+                            pointLabels: {
+                                font: {
+                                    family: 'Tajawal',
+                                    size: 14,
+                                    weight: 'bold'
+                                },
+                                color: '#2c3e50'
+                            }
+                        }
+                    }
+                },
+                    animation: {
+                        duration: 2000,
+                        easing: 'easeInOutQuart'
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
